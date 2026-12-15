@@ -101,31 +101,7 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 
 ---
 
-### 4. [Curriculum Agent; 교육과정 문서 RAG](https://github.com/vosnuev/curriculum_agent)
-
-- **성과**
-  - Pinecone·Cohere rerank·GPT-4o 연동 RAG 프로토타입 구현
-- **목적**
-  - 교육과정 PDF에서 질문과 관련된 근거를 안정적으로 검색
-- **나의 역할**
-  - 문서 처리부터 검색·생성까지 1인 구현
-  - 검색 결과 품질 개선 흐름 설계
-- **사용 기술**
-  - Pinecone - 학년(`grade`) 메타데이터 필터를 검색 시점에 적용할 수 있어서
-  - LangChain Multi-Query - 질문을 여러 표현으로 늘려 어휘 불일치를 줄이려고
-  - Cohere Rerank(multilingual) - 질문과 문서를 함께 보는 cross-encoder라 정밀도가 높고, 한국어 문서여서
-  - GPT-4o(temperature=0) - 같은 질문에 같은 답을 내도록
-  - FastAPI - 검색 → 주제 선택 → 답변의 2단계 API를 만들려고
-
-| 시행착오·문제 | 판단·고려한 점 | 해결 방법 |
-| --- | --- | --- |
-| - 단일 질의 검색에서 관련 근거 누락 | - 사용자는 "창체", 문서는 "창의적 체험활동"처럼 표현이 다름 | - Multi-Query 기반 검색 범위 확장 |
-| - 검색 결과의 우선순위 품질 한계 | - 재현율과 정밀도를 한 단계에서 함께 잡기 어려움<br>- 임베딩 검색(bi-encoder)은 미세한 관련성 구분이 약함 | - 넓게 찾는 1단계(k=15) + 좁히는 2단계(Cohere rerank top 3) |
-| - 학년별 문서가 섞여 답변 | - 1·2학년과 3학년 교육과정 내용이 다름 | - `grade` 메타데이터 필터 |
-
----
-
-### 5. [SchoolConnect Attendance; 출결 관리 웹앱](https://github.com/vosnuev/schoolconnect-attendance)
+### 4. [SchoolConnect Attendance; 출결 관리 웹앱](https://github.com/vosnuev/schoolconnect-attendance)
 
 - **성과**
   - 월 마감 누락률 **80% → 5%**
@@ -150,7 +126,7 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 
 ---
 
-### 6. [OWM 판매 상담 RAG; K-뷰티 성분 가이드](https://github.com/vosnuev/owm-myeongdong-rag)
+### 5. [OWM 판매 상담 RAG; K-뷰티 성분 가이드](https://github.com/vosnuev/owm-myeongdong-rag)
 
 - **성과**
   - pytest **13개** · node:test **113개** 통과
@@ -178,7 +154,7 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 
 ---
 
-### 7. [Trial Manager; 체험단 일정·동선 관리 웹앱](https://github.com/vosnuev/trial-manager)
+### 6. [Trial Manager; 체험단 일정·동선 관리 웹앱](https://github.com/vosnuev/trial-manager)
 
 - **성과**
   - Base44 프로토타입 → React·Supabase·Vercel **자체 호스팅 이전**
@@ -215,6 +191,7 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 ## 🔗 Other Projects
 
 [Search Park](https://github.com/vosnuev/Search-Park) ·
+[Curriculum Agent](https://github.com/vosnuev/curriculum_agent) ·
 [Shopping Assistant](https://github.com/vosnuev/Shopping_app) ·
 [Subway Crowd Check](https://github.com/vosnuev/Subway_CrowdCheck) ·
 [MCP Study](https://github.com/vosnuev/MCP_study) ·
