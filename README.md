@@ -115,6 +115,49 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 | --- | --- |
 | - 사용자별 기록 분산과 책임 불명확<br>- 월 마감 누락률 80% 문제 | - 입력·확인·조회 책임의 역할별 분리<br>- 단일 데이터 원천 기반 흐름 설계 |
 
+---
+
+### 6. [OWM 판매 상담 RAG; K-뷰티 성분 가이드](https://github.com/vosnuev/owm-myeongdong-rag)
+
+- **성과**
+  - pytest **13개** · node:test **113개** 통과
+  - 노션 제품 DB **1,444건** 전량 검색·분류 반영
+  - 성분 미확인 **243건** 사유 문서화
+- **목적**
+  - 매장 직원이 손님의 피부 고민에 맞는 제품·성분·상담 멘트를 매장 자료 안에서 바로 찾는 상담 도구 구현
+- **나의 역할**
+  - 1인 개발: 데이터 수집·정제부터 검색·생성 엔진, 웹앱, 배포까지
+  - 문자 bigram BM25 검색 및 Claude·Groq 생성 흐름 설계
+  - 성분 가이드 웹앱 구현 및 Vercel 배포
+
+| 시행착오·문제 | 해결 방법 |
+| --- | --- |
+| - 자료에 없는 효능을 지어낼 위험 | - "자료에 없으면 없다고 답하기"를 규칙 1순위로 설정<br>- 의약품·임신·복용약 질문은 약사 연결 |
+| - 노션 공개 페이지가 JS로만 렌더링되어 본문 수집 불가 | - 노션 내부 API를 직접 호출하는 크롤러 구현 |
+| - 무료 LLM의 하루 토큰 한도 | - Claude는 고민 세트 전체를 prompt cache로 제공<br>- Groq는 질의별 상위 k개 청크만 넣는 검색 방식으로 분리 |
+| - 성분을 확인할 수 없는 제품의 분류 기준 부재 | - 추측 분류 금지, 공식 전성분으로 확인한 제품만 예외 등록<br>- 확인 못 한 제품은 사유와 함께 분리 |
+
+---
+
+### 7. [Trial Manager; 체험단 일정·동선 관리 웹앱](https://github.com/vosnuev/trial-manager)
+
+- **성과**
+  - Base44 프로토타입 → React·Supabase·Vercel **자체 호스팅 이전**
+  - 기술 결정 기록(ADR) **9건**
+- **목적**
+  - 블로그 체험단 캠페인 등록, 마감·방문 일정, 방문 동선을 한 곳에서 관리
+- **나의 역할**
+  - 1인 개발: 노코드 프로토타입을 GitHub push 자동 배포 구조로 이전
+  - 달력 일정·Kakao 지도 동선 기능 구현
+  - Infisical 기반 비밀값 관리
+
+| 시행착오·문제 | 해결 방법 |
+| --- | --- |
+| - 배포 후 `/api` 요청이 SPA fallback에 걸려 함수 미호출 | - rewrite 규칙에서 `/api` 경로 제외 |
+| - 캠페인 페이지 본문이 그려지기 전에 수집되어 빈 페이지 등록 | - 본문 렌더링 대기, 이름 없는 페이지는 등록하지 않음 |
+| - 리뷰 사진에 얼굴이 그대로 노출 | - 업로드 시 얼굴 모자이크 선택, 원본 별도 보관 |
+| - 지난 일정 노출·주말 계산 오프셋 오류 | - 날짜 계산 및 저장 로직 수정 |
+
 ## 🧰 Skills
 
 ![AI & LLM](https://img.shields.io/badge/AI_%26_LLM-0F766E?style=for-the-badge&logo=openai&logoColor=white) RAG · LangChain · LangGraph · Agent Workflow · Qdrant  
@@ -131,16 +174,6 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 [Notice Bot](https://github.com/vosnuev/notice) ·
 [Score Prediction](https://github.com/vosnuev/score-prediction-analysis) ·
 [TOEIC Flashcards](https://github.com/vosnuev/toeic-flashcards) ·
-[Note App](https://github.com/vosnuev/Noteapp)
-
-## How I Build
-
-```text
-문제·실패 조건 정의 → 데이터 흐름과 API 계약 설계 → 구현 → 테스트·평가 → 오류 유형화 → 다음 개선 기준 설정
-```
-
-> 모델을 연결하는 데서 멈추지 않고, 결과가 왜 맞고 어디서 실패하는지 설명할 수 있는 AI 서비스를 만듭니다.
-
 [Note App](https://github.com/vosnuev/Noteapp)
 
 ## How I Build
