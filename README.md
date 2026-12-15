@@ -10,6 +10,21 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 </div>
 ---
 
+## 🎯 한눈에 보기
+
+- **어떻게 일하나** - 결과를 숫자와 테스트로 확인하고, 틀린 이유를 유형으로 나눠 다음 개선 순서를 정합니다
+- **어떻게 생각하나** - 모델·도구를 "실패 비용"과 "제품이 출력을 쓰는 방식"으로 고릅니다
+- **어떤 환경에 맞나** - 답변 신뢰성이 중요한 LLM·RAG 서비스 팀, 기획부터 배포까지 맡아야 하는 작은 팀
+
+| 역량 | 보이는 모습 | 대표 근거 |
+| --- | --- | --- |
+| **LLM 평가·검증 설계** | 결과를 숫자와 테스트로 확인 | [옆집손주](https://github.com/vosnuev/elderly-legal-rag) 360문항 × 12조합 벤치마크 · [OWM RAG](https://github.com/vosnuev/owm-myeongdong-rag) 테스트 126개 |
+| **실패 원인 분석** | 점수보다 "왜·어디서 틀렸는지"를 먼저 봄 | [옆집손주](https://github.com/vosnuev/elderly-legal-rag) 오답 405건 → 8유형 · [COZY](https://github.com/vosnuev/fashion-recommend-coordi) 오차 편향으로 측정 오류 발견 (MAE 11.6 → 1.5cm) |
+| **환각 억제·RAG 설계** | 답의 범위부터 막고 추측하지 않음 | [OWM RAG](https://github.com/vosnuev/owm-myeongdong-rag) "자료에 없으면 없다" 규칙, 확인 못 한 243건 사유 기록 |
+| **비즈니스 기준 모델링** | 오류 비용과 제품 구조로 지표 선택 | [CEO](https://github.com/vosnuev/CEO) 미탐 비용 기준 임계값 0.32 · [COZY](https://github.com/vosnuev/fashion-recommend-coordi) 모델 7종 비교 |
+| **백엔드·API·배포** | 모델을 실제 서비스 흐름까지 연결 | [COZY](https://github.com/vosnuev/fashion-recommend-coordi) DB 행 잠금 · [Trial Manager](https://github.com/vosnuev/trial-manager) 자체 호스팅 이전, 결정 기록 9건 |
+| **현장 문제 정의** | 사용자 업무에서 출발해 구조를 바꿈 | [SchoolConnect](https://github.com/vosnuev/schoolconnect-attendance) 출결 누락률 80% → 5% |
+
 ## 👋 About Me
 
 | 강점 | 일하는 방식 |
