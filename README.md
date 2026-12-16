@@ -25,15 +25,6 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 | **백엔드·API·배포** | 모델을 실제 서비스 흐름까지 연결 | [COZY](https://github.com/vosnuev/fashion-recommend-coordi) DB 행 잠금 · [Trial Manager](https://github.com/vosnuev/trial-manager) 자체 호스팅 이전, 결정 기록 9건 |
 | **현장 문제 정의** | 사용자 업무에서 출발해 구조를 바꿈 | [SchoolConnect](https://github.com/vosnuev/schoolconnect-attendance) 출결 누락률 80% → 5% |
 
-## 👋 About Me
-
-| 강점 | 일하는 방식 |
-| --- | --- |
-| **AI 서비스 구현** | RAG·Agent·ML inference를 백엔드 API와 사용자 흐름까지 연결|
-| **평가와 실패 분석** | 모델 점수 하나에 머무르지 않고 검색 실패, 도구 오류, 지연시간, 계약 불일치를 분리해 확인 |
-| **백엔드 설계** | 데이터 모델, API 계약, 상태 변화, 권한 경계를 서비스 동작과 함께 설계 |
-| **문제 재정의** | 필요한 데이터가 없거나 기술 제약이 확인되면 기능 범위와 검증 기준부터 다시 설정 |
-
 ## 🚀 Projects
 
 ### 1. [COZY; AI 패션 추천 서비스](https://github.com/vosnuev/fashion-recommend-coordi)
