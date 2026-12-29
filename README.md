@@ -22,7 +22,7 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 | **환각 억제·RAG 설계** | 답의 범위부터 막고 추측하지 않음 | [OWM RAG](https://github.com/vosnuev/owm-myeongdong-rag) "자료에 없으면 없다" 규칙, 확인 못 한 243건 사유 기록 |
 | **비즈니스 기준 모델링** | 오류 비용과 제품 구조로 지표 선택 | [CEO](https://github.com/vosnuev/CEO) 미탐 비용 기준 임계값 0.32 · [COZY](https://github.com/vosnuev/fashion-recommend-coordi) 모델 7종 비교 |
 | **백엔드·API·배포** | 모델을 실제 서비스 흐름까지 연결 | [COZY](https://github.com/vosnuev/fashion-recommend-coordi) DB 행 잠금 · [Trial Manager](https://github.com/vosnuev/trial-manager) 자체 호스팅 이전, 결정 기록 9건 |
-| **현장 문제 정의** | 사용자 업무에서 출발해 구조를 바꿈 | [SchoolConnect](https://github.com/vosnuev/schoolconnect-attendance) 출결 누락률 80% → 5% |
+| **현장 문제 정의** | 사용자 업무에서 출발해 구조를 바꿈 | [근태 프로세스 개선](https://github.com/vosnuev/schoolconnect-attendance) 월 마감 누락률 80% → 5% |
 
 ## 🚀 Projects
 
@@ -106,28 +106,32 @@ RAG·Agent·ML 모델을 API, 데이터 흐름, 사용자 화면에 연결하고
 
 ---
 
-### 4. [SchoolConnect Attendance; 출결 관리 웹앱](https://github.com/vosnuev/schoolconnect-attendance)
+### 4. [근태 업무 프로세스 개선; SchoolConnect Attendance](https://github.com/vosnuev/schoolconnect-attendance)
+
+> **Attendance Process Improvement** - Unified attendance records that differed by manager into a single source of truth, and split the workflow into request, review and closing roles. Missed monthly closings fell from 80% to 5%.
+
+[라이브 데모 · Live demo](https://schoolconnect-attendance.vercel.app/) (체험 계정 제공 · demo account available)
 
 - **성과**
   - 월 마감 누락률 **80% → 5%**
-  - 학부모 직접 입력 **60%**
-  - 타 학급 확산
+  - 신청자 측(보호자) 직접 입력 **60%**
+  - 다른 조직으로 확산
 - **목적**
-  - 여러 사용자의 출결 기록을 하나의 데이터 흐름으로 통합
+  - 담당자마다 따로 관리하던 근태 기록을 하나의 데이터 흐름으로 통합 (학교 출결 업무에 적용)
 - **나의 역할**
-  - 요구사항 정의 및 역할별 사용자 흐름 설계
+  - 요구사항 정의 및 신청·확인·마감 단계별 역할(R&R) 설계
   - 데이터 모델 설계
   - React 기반 웹앱 제작·운영
 - **사용 기술**
-  - Base44 - 반복 UI 구현보다 현장 요구사항과 데이터 흐름 정의에 집중하려고
-  - Supabase OAuth - 학부모·담임·교과교사의 역할별 접근을 나누려고
+  - Base44 (초기 버전) - 반복 UI 구현보다 현장 요구사항과 데이터 흐름 정의에 집중하려고
+  - Vercel Functions·Postgres (현재 버전) - 데이터 저장, 권한 검사, 로그인을 직접 관리하려고
   - 구글 설문·AppSheet - 첫 단계에서 빠르게 입력 흐름을 검증하려고 (데이터가 쌓이며 웹앱으로 이전)
 
 | 시행착오·문제 | 판단·고려한 점 | 해결 방법 |
 | --- | --- | --- |
-| - 사용자별 기록 분산과 책임 불명확<br>- 월 마감 누락률 80% 문제 | - 안내 문구를 늘려도 입력 지점이 여럿이면 기록이 계속 어긋남 | - 입력·확인·조회 책임의 역할별 분리<br>- "학부모 입력 → 담임 확인 → 교과교사 마감" 단일 데이터 원천 |
-| - 잘못된 출결 조합 입력 | - 자유 입력은 유효하지 않은 조합을 만듦 | - 출결을 "유형 → 분류" 2단계로 제한 |
-| - 학부모 1:1 카카오톡 자동 연락 불가 | - 카카오 API가 업체 채팅 방식이라 1:1 발송이 안 됨 | - 엑셀 메시지 자동 생성으로 대체 |
+| - 담당자별 기록 분산과 책임 불명확<br>- 월 마감 누락률 80% 문제 | - 안내 문구를 늘려도 입력 지점이 여럿이면 기록이 계속 어긋남 | - 신청·확인·마감 책임의 역할별 분리<br>- "신청자 입력 → 확인 담당자 확정 → 마감 담당자 마감" 단일 데이터 원천 |
+| - 잘못된 근태 조합 입력 | - 자유 입력은 유효하지 않은 조합을 만듦 | - 근태 코드를 "유형 → 분류" 2단계로 제한 |
+| - 신청자 측 1:1 카카오톡 자동 연락 불가 | - 카카오 API가 업체 채팅 방식이라 1:1 발송이 안 됨 | - 엑셀 메시지 자동 생성으로 대체 |
 
 ---
 
